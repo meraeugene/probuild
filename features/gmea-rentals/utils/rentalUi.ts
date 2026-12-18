@@ -23,12 +23,13 @@ export function formatRentalMoney(value: number) {
 }
 
 export function formatRentalDate(value: string) {
-  const date = new Date(`${value}T00:00:00`);
+  const date = new Date(`${value}T00:00:00Z`);
   return Number.isNaN(date.getTime())
     ? value
     : new Intl.DateTimeFormat("en-PH", {
         month: "short",
         day: "numeric",
         year: "numeric",
+        timeZone: "UTC",
       }).format(date);
 }

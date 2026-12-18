@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import useSWR from "swr";
-import Link from "next/link";
-import { ArrowLeft, CalendarDays, ChartPie, CheckCircle2, Pencil, ReceiptText, RotateCcw, Trash2 } from "lucide-react-gmea";
+import { BackLink } from "@/components/app/BackLink";
+import { CalendarDays, ChartPie, CheckCircle2, Pencil, ReceiptText, RotateCcw, Trash2 } from "lucide-react-gmea";
 import { getGmeaProjectDataAction } from "@/actions/gmeaProjects";
 import type { GmeaExpenseOptions, GmeaProject } from "@/features/gmea-projects/types";
 import { secondaryClass } from "@/features/gmea-projects/utils/gmeaConstants";
@@ -50,13 +50,7 @@ export default function GmeaProjectWorkspace({
   const save = useGmeaMutation(project);
   return (
     <div className="min-h-full space-y-5 bg-white p-4 sm:p-6 lg:p-8">
-      <Link
-        href="/gmea-projects"
-        className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-foreground"
-      >
-        <ArrowLeft size={16} />
-        GMEA projects
-      </Link>
+      <BackLink href="/gmea-projects" previous>Back</BackLink>
       <header className="rounded-xl border bg-card p-5 text-foreground shadow-xs flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 flex-1 basis-72">
           <div className="mt-3">

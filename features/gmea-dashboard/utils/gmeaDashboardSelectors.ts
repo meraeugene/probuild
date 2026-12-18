@@ -1,3 +1,4 @@
+import { formatMonthShort } from "@/lib/dates";
 import type { GmeaDashboardData } from "@/features/gmea-dashboard/types";
 import { contractCollectionSummary, expenseBreakdown, projectExpenseTotal, sumMoney } from "@/features/gmea-projects/utils/gmeaCalculations";
 import { summarizeRentalPortfolio } from "@/features/gmea-rentals/utils/rentalPortfolioSelectors";
@@ -42,6 +43,6 @@ export function buildGmeaDashboardTrend(data: GmeaDashboardData, endingMonth: st
     const key = date.toISOString().slice(0, 7);
     const collected = sumMoney(receipts.filter(row => row.date.slice(0, 7) === key).map(row => row.amount));
     const expenses = sumMoney(costs.filter(row => row.date.slice(0, 7) === key).map(row => row.amount));
-    return { key, label: date.toLocaleDateString("en-PH", { month: "short", year: "2-digit", timeZone: "UTC" }), collected, expenses, net: sumMoney([collected, -expenses]) };
+    return { key, label: formatMonthShort(date), collected, expenses, net: sumMoney([collected, -expenses]) };
   });
 }

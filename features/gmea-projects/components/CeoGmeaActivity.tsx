@@ -15,7 +15,7 @@ export default function CeoGmeaActivity({ events }: { events: ReturnType<typeof 
       <div className="mt-5 space-y-5">
         {events.slice(0, expanded ? events.length : 5).map((event) => {
           return <Link key={event.id} href={`/gmea-projects/${event.projectId}`} className="flex gap-3 rounded-lg outline-hidden hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-teal-700">
-            <div className="min-w-0"><p className="line-clamp-2 text-xs font-semibold leading-4 text-slate-900">{event.title}</p><p className="mt-1 line-clamp-2 text-[11px] text-slate-500">{event.project}</p><time dateTime={event.date} className="mt-1 block text-[11px] text-slate-500">{new Date(event.date).toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric" })}</time></div>
+            <div className="min-w-0"><p className="line-clamp-2 text-xs font-semibold leading-4 text-slate-900">{event.title}</p><p className="mt-1 line-clamp-2 text-[11px] text-slate-500">{event.project}</p><time dateTime={event.date} className="mt-1 block text-[11px] text-slate-500">{new Date(event.date).toLocaleDateString("en-PH", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Manila" })}</time></div>
           </Link>;
         })}
         {!events.length && <p className="text-xs text-slate-500">No activity recorded yet.</p>}

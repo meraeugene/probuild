@@ -101,7 +101,7 @@ function formatActivityDate(value: string) {
   const date = new Date(value);
   return Number.isNaN(date.getTime())
     ? value
-    : date.toLocaleDateString("en-PH", { month: "short", day: "numeric" });
+    : date.toLocaleDateString("en-PH", { month: "short", day: "numeric", timeZone: "Asia/Manila" });
 }
 
 function alertTone(tone: GmeaOverviewAlert["tone"]) {

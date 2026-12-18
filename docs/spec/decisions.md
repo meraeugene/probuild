@@ -1893,3 +1893,27 @@ update the spec.
 - **Guided tour:** the welcome card offers "Show me how": a 9-step spotlight tour (sheets, BOQ items, measuring
   tools, drawing on the plan, scale, markup tools, panels, totals, help). Arrow keys or Next/Back move through it,
   Esc skips it, and the ? button in the toolbar replays it.
+
+### D-154 — GMEA account: GMEA entries and Overtime share the Main section
+Decided by: owner (2026-12-18, asked Claude to put the GMEA entries in the GMEA account's Main sidebar section,
+with Overtime there too).
+Decision:
+- For the `gmea` role the sidebar's **Main** section lists GMEA Overview, GMEA Electronics & Solar,
+  GMEA Rentals, then Overtime. There is no separate GMEA section for this role. The CEO keeps the
+  GMEA section as before; other roles are unchanged.
+- How: route rules can set `nav.groupFor` (role → section) in `lib/auth/routeAccess.ts`; `navItemsForRole` applies it.
+- Related fix: GMEA screens format dates in Asia/Manila (or UTC for date-only values) so the server and the
+  browser render the same text (no hydration mismatch).
+
+### D-155 — One Back link across GMEA, returning to the previous page
+Decided by: owner (2026-12-18, asked Claude for consistent GMEA back buttons that return to what was clicked or the previous page).
+Decision:
+- Every GMEA back control is the shared `BackLink` (arrow + "Back", top-left above the title): project and rental
+  workspaces, the Projects and Overview metric pages, and a rental location's details.
+- **Where it goes:** with `previous`, Back returns to the page the user came from in the app (e.g. a project opened
+  from the GMEA Overview goes back to the Overview). Opened directly (new tab, bookmark, reload), it goes to the
+  section's list. In-page detail views (a rental location) use `onBack` to close the view and return to the list.
+- How: `components/app/NavigationHistory.tsx` (mounted once in `app/(app)/layout.tsx`) keeps this tab's in-app page
+  trail; `BackLink` uses `router.back()` only when that trail has a previous page. Ctrl/Cmd-click still opens the
+  fallback page in a new tab.
+- The metric pages' breadcrumb and right-hand "Back to …" button are replaced by this one link.

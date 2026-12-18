@@ -2,9 +2,9 @@
 import { PhoneCards } from "@/components/app/PhoneCards";
 
 import { useState } from "react";
-import Link from "next/link";
+import { BackLink } from "@/components/app/BackLink";
 import useSWR from "swr";
-import { ArrowLeft, CalendarRange, Truck, WalletCards } from "lucide-react-gmea";
+import { CalendarRange, Truck, WalletCards } from "lucide-react-gmea";
 import type { GmeaRental, RentalOperationsData } from "@/features/gmea-rentals/types";
 import {
   getGmeaRentalAction,
@@ -53,14 +53,7 @@ export default function GmeaRentalWorkspace({
   return (
     <main className="">
       <div className="space-y-6">
-        <Link
-          href="/gmea-rentals"
-          prefetch={false}
-          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-foreground"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          GMEA Rentals
-        </Link>
+        <BackLink href="/gmea-rentals" previous>Back</BackLink>
         <header
           id="overview"
           className="rounded-xl border bg-card p-5 text-foreground shadow-xs flex flex-wrap items-start justify-between gap-4"

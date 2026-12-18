@@ -30,3 +30,14 @@ export function formatDateTime(value: string | null | undefined): string {
   const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
   return `${get("month")}/${get("day")}/${get("year")} ${get("hour")}:${get("minute")} ${get("dayPeriod")}`;
 }
+
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/**
+ * Short month label like "Jan ’26" from a date's UTC month. Built by hand because Node and
+ * browsers disagree on `{ month: "short", year: "2-digit" }` ("Jan 26" vs "Jan ’26"),
+ * which breaks hydration.
+ */
+export function formatMonthShort(date: Date): string {
+  return `${MONTHS_SHORT[date.getUTCMonth()]} ’${String(date.getUTCFullYear() % 100).padStart(2, "0")}`;
+}

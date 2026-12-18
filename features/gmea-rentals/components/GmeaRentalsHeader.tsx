@@ -26,7 +26,7 @@ export default function GmeaRentalsHeader({
 
   return (
     <header className="flex flex-wrap items-end justify-between gap-3 pb-1">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex w-full flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold">
             {title}
@@ -34,7 +34,7 @@ export default function GmeaRentalsHeader({
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
         </div>
         {canEdit && (section === "equipment" || showRentalEntries) && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex shrink-0 flex-wrap gap-2 sm:justify-end">
             {section === "equipment" && (
               <button type="button" onClick={onAddEquipment} className={primaryClass}>
                 <Plus size={17} aria-hidden="true" />

@@ -75,7 +75,11 @@ export type RouteRule = {
   roles: readonly AppRole[];
   /** `hideFor`: roles that may open the route but don't get it in the sidebar. */
   /** `beta`: shows a "Beta" tag next to the label (D-153). */
-  nav?: { label: string; icon: NavIcon; group: NavGroup; hideFor?: readonly AppRole[]; beta?: boolean };
+  /** `groupFor`: puts the entry in another sidebar section for these roles (D-154). */
+  nav?: {
+    label: string; icon: NavIcon; group: NavGroup; hideFor?: readonly AppRole[]; beta?: boolean;
+    groupFor?: Partial<Record<AppRole, NavGroup>>;
+  };
 };
 
 /**
@@ -101,10 +105,11 @@ export const ROUTES: readonly RouteRule[] = [
   { prefix: "/admin", roles: ["admin"], nav: { label: "Users", icon: "users", group: "main" } },
   { prefix: "/payroll", roles: ["payroll_manager"], nav: { label: "Payroll", icon: "payroll", group: "main" } },
   // GMEA workspace (D-043, D-049): GMEA and the CEO both read it inside V2's frame,
-  // with the same three entries the old sidebar had.
-  { prefix: "/gmea-overview", roles: ["gmea", "ceo"], nav: { label: "GMEA Overview", icon: "gmea", group: "gmea" } },
-  { prefix: "/gmea-projects", roles: ["gmea", "ceo"], nav: { label: "GMEA Electronics & Solar", icon: "gmea", group: "gmea" } },
-  { prefix: "/gmea-rentals", roles: ["gmea", "ceo"], nav: { label: "GMEA Rentals", icon: "gmea", group: "gmea" } },
+  // with the same three entries the old sidebar had. D-154: for the GMEA account they sit in
+  // Main, above Overtime; the CEO keeps them in their own GMEA section.
+  { prefix: "/gmea-overview", roles: ["gmea", "ceo"], nav: { label: "GMEA Overview", icon: "gmea", group: "gmea", groupFor: { gmea: "main" } } },
+  { prefix: "/gmea-projects", roles: ["gmea", "ceo"], nav: { label: "GMEA Electronics & Solar", icon: "gmea", group: "gmea", groupFor: { gmea: "main" } } },
+  { prefix: "/gmea-rentals", roles: ["gmea", "ceo"], nav: { label: "GMEA Rentals", icon: "gmea", group: "gmea", groupFor: { gmea: "main" } } },
   { prefix: "/gmea-dashboard", roles: ["gmea", "ceo"] },
   { prefix: "/gmea-operation-expenses", roles: ["gmea", "ceo"] },
   { prefix: "/gmea", roles: ["gmea", "ceo"] }, // old V2 placeholder; redirects to /gmea-dashboard
@@ -148,7 +153,7 @@ export function navItemsForRole(role: AppRole) {
     href: rule.prefix,
     label: rule.nav!.label,
     icon: rule.nav!.icon,
-    group: rule.nav!.group,
+    group: rule.nav!.groupFor?.[role] ?? rule.nav!.group,
     beta: rule.nav!.beta ?? false,
   }));
 }

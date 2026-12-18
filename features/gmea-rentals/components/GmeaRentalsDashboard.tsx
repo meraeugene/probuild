@@ -1,5 +1,6 @@
 "use client";
 
+import { manilaToday } from "@/lib/dates";
 import Link from "next/link";
 import { CalendarClock, ReceiptText, TrendingUp, Truck } from "lucide-react-gmea";
 import useSWR from "swr";
@@ -33,7 +34,7 @@ export default function GmeaRentalsDashboard({
   const revenue = paidRevenue(data.payments);
   const expenses = expenseTotal(data.expenses);
   const equipment = equipmentStatusCounts(data.equipment);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = manilaToday();
   const recentRentals = [...data.rentals].slice(0, 5);
   const recentExpenses = [...data.expenses]
     .sort(

@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import useSWR from "swr";
-import { ArrowLeft } from "lucide-react-gmea";
+import { BackLink } from "@/components/app/BackLink";
 import { getGmeaProjectsDataAction } from "@/actions/gmeaProjects";
 import type { GmeaProject } from "@/features/gmea-projects/types";
 import { buildProjectMetricRecords, buildProjectMetricTotals, formatProjectMetric, PROJECT_METRICS, selectProjectMetricRecords, type ProjectMetric } from "@/features/gmea-projects/utils/projectMetrics";
@@ -26,9 +25,8 @@ export default function GmeaProjectMetricPage({ projects, metric, canEdit }: { p
   const definition = PROJECT_METRICS.find(item => item.id === metric)!;
   return <main className=""><div className="space-y-6">
     <header className="workspace-page-header flex flex-wrap items-start justify-between gap-4 pb-5">
-      <div><nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap gap-2 text-xs text-[#53736f]"><Link href="/gmea-projects" className="hover:underline">Projects</Link><span aria-hidden="true">/</span><span aria-current="page">{definition.label}</span></nav>
+      <div><BackLink href="/gmea-projects" previous className="mb-5">Back</BackLink>
         <h1 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f]">{definition.label}</h1><p className="mt-1 text-sm text-[#53736f]">Project records behind this total.</p></div>
-      <Link href="/gmea-projects" className={`${styles.button} sm:mt-9`}><ArrowLeft aria-hidden="true" size={16} />Back to Projects</Link>
     </header>
     <section aria-label={`${definition.label} summary`} className="space-y-2 py-1"><p className={`text-[32px] font-semibold tracking-tight tabular-nums ${metric === "loss" ? "text-rose-700" : "text-primary"}`}>{formatProjectMetric(totals[metric], metric)}</p><p className="max-w-4xl text-[13px] leading-6 text-[#53736f]">{definition.description}</p></section>
     {error && <p role="alert" className="rounded-sm bg-rose-50 p-3 text-sm text-rose-700">Unable to refresh projects. Please reload to try again.</p>}

@@ -1,3 +1,4 @@
+import { formatMonthShort } from "@/lib/dates";
 import type { GmeaRental } from "@/features/gmea-rentals/types";
 import type { RentalIncomeRecord } from "@/features/gmea-rentals/incomeTypes";
 import { selectRentalIncomeTransactions, summarizeRentalIncome } from "@/features/gmea-rentals/utils/rentalIncomeSelectors";
@@ -11,7 +12,7 @@ export function rentalChartMonths(month: string, count = 6) {
   const [year, number] = month.split("-").map(Number);
   return Array.from({ length: count }, (_, index) => {
     const date = new Date(Date.UTC(year, number - count + index, 1));
-    return { month: date.toISOString().slice(0, 7), label: date.toLocaleDateString("en-PH", { month: "short", year: "2-digit", timeZone: "UTC" }) };
+    return { month: date.toISOString().slice(0, 7), label: formatMonthShort(date) };
   });
 }
 

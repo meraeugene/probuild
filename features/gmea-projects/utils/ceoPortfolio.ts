@@ -1,3 +1,4 @@
+import { manilaToday, formatMonthShort } from "@/lib/dates";
 import type { GmeaProject } from "@/features/gmea-projects/types";
 import { contractCollectionSummary, projectContractBreakdown, projectSummary, sumMoney, expenseBreakdown } from "@/features/gmea-projects/utils/gmeaCalculations";
 
@@ -29,12 +30,13 @@ export function buildCeoPortfolio(projects: GmeaProject[], months: number) {
     const location = project.location.trim() || "Location not set";
     locations.set(location, (locations.get(location) ?? 0) + 1);
   });
-  const now = new Date();
+  // Month buckets use Manila's calendar so the server and the browser draw the same labels.
+  const [nowYear, nowMonth] = manilaToday().split("-").map(Number);
   const trend = Array.from({ length: months }, (_, index) => {
-    const date = new Date(now.getFullYear(), now.getMonth() - months + index + 1, 1);
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+    const date = new Date(Date.UTC(nowYear, nowMonth - 1 - months + index + 1, 1));
+    const key = `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
     return {
-      month: date.toLocaleDateString("en", { month: "short", year: "2-digit" }),
+      month: formatMonthShort(date),
       contract: sumMoney(projects.filter((project) => project.created_at.startsWith(key)).map((project) => projectContractBreakdown(project).totalContract)),
       expenses: sumMoney(projects.flatMap((project) => project.expenses)
         .filter((expense) => expense.date.startsWith(key))

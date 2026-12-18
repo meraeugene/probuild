@@ -1,5 +1,6 @@
 "use client";
 
+import { manilaToday } from "@/lib/dates";
 import { useMemo } from "react";
 import useSWR from "swr";
 import { getGmeaOverviewDataAction } from "@/actions/gmeaOverview";
@@ -34,7 +35,7 @@ export default function GmeaOverviewPage({
   const summary = useMemo(() => buildGmeaOverview(data), [data]);
   const activity = useMemo(() => selectGmeaOverviewActivity(data), [data]);
   const alerts = useMemo(
-    () => selectGmeaOverviewAlerts(data, new Date().toISOString().slice(0, 10)),
+    () => selectGmeaOverviewAlerts(data, manilaToday()),
     [data],
   );
 
